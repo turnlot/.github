@@ -1,4 +1,4 @@
-# Dependabot opens pull requests for outdated dependencies, once a week,
+# Dependabot opens pull requests for outdated dependencies, once a month,
 # with one pull request per kind of dependency so the updates arrive
 # together. Security fixes arrive as soon as they are known, apart from
 # this schedule. Actions are pinned to commits; Dependabot moves the pin
@@ -10,7 +10,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     commit-message:
       prefix: chore
     groups:
