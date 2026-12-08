@@ -1,6 +1,6 @@
 # Contributing to Turnlot
 
-This document outlines the development workflow and contribution guidelines for Turnlot repositories. Coding, tooling, and versioning standards are in the [Engineering Standards](https://github.com/turnlot/engineering/blob/main/engineering-standards.md) (organization members only).
+This document outlines the development workflow and contribution guidelines for Turnlot repositories. Coding, tooling, and versioning standards are in the [Engineering Standards](https://github.com/turnlot/engineering/blob/main/standards/engineering-standards.md) (organization members only).
 
 ## Development Workflow
 
