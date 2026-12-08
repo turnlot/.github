@@ -30,6 +30,7 @@ Anyone can read every file, issue, pull request, and commit message here.
 - If it resolves part of one, write `Part of #N`, and say in the description what is left.
 - If the pull request closes an issue, check whether the engineering documents cite that issue, and correct them in the same piece of work.
 - Never close an issue by hand without being asked.
+- Never push to a branch whose pull request may already be merged; check its state first.
 
 ## Style
 
