@@ -148,7 +148,7 @@ jobs:
 
       - name: Configure AWS credentials for CodeArtifact
         if: inputs.codeartifact
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ inputs.codeartifact-role-arn }}
           aws-region: ${{ inputs.aws-region }}
@@ -216,7 +216,7 @@ jobs:
 
       - name: Configure AWS credentials for ECR
         if: inputs.push
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ inputs.ecr-role-arn }}
           aws-region: ${{ inputs.aws-region }}
