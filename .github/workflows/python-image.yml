@@ -192,7 +192,7 @@ jobs:
             PIP_INDEX_URL="$(python -m pip config get global.index-url)"
             echo "::add-mask::$PIP_INDEX_URL"
             export PIP_INDEX_URL
-            args+=(--secret id=pip_index_url,env=PIP_INDEX_URL)
+            args+=(--secret "id=pip_index_url,env=PIP_INDEX_URL")
           fi
           docker build "${args[@]}" .
 
