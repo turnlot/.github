@@ -31,6 +31,10 @@
 # the build secret `pip_index_url`. It holds a short-lived token, so it is
 # passed as a secret and never enters an image layer.
 #
+# A Dockerfile that defines more than one image names the one to build with
+# `target`. Each image is a job of its own in the caller, with its own
+# repository and its own role to push to it.
+#
 # Tags are immutable: by default the image is tagged with the commit SHA, and
 # infrastructure deploys a tag by setting it in the environment.
 #
@@ -46,6 +50,10 @@ on:
         description: Local image name, for example turnlot-matching.
         type: string
         required: true
+      target:
+        description: Dockerfile stage to build. Empty builds the last stage, as docker does.
+        type: string
+        default: ""
       check-args:
         description: Arguments passed to the image to check it starts.
         type: string
@@ -174,15 +182,19 @@ jobs:
       - name: Build image
         env:
           CODEARTIFACT: ${{ inputs.codeartifact }}
+          TARGET: ${{ inputs.target }}
         run: |
+          args=(-t "$IMAGE")
+          if [ -n "$TARGET" ]; then
+            args+=(--target "$TARGET")
+          fi
           if [ "$CODEARTIFACT" = "true" ]; then
             PIP_INDEX_URL="$(python -m pip config get global.index-url)"
             echo "::add-mask::$PIP_INDEX_URL"
             export PIP_INDEX_URL
-            docker build --secret id=pip_index_url,env=PIP_INDEX_URL -t "$IMAGE" .
-          else
-            docker build -t "$IMAGE" .
+            args+=(--secret "id=pip_index_url,env=PIP_INDEX_URL")
           fi
+          docker build "${args[@]}" .
 
       # Word splitting is intended: check-args holds several arguments.
       - name: Check image runs
